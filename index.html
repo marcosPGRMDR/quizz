@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Quiz Completo</title>
+</head>
+<body>
+
+<h2>Quiz</h2>
+<p id="pergunta"></p>
+<div id="opcoes"></div>
+<p id="resultado"></p>
+
+<script>
+const perguntas = [
+  {
+    pergunta: "Qual é o dia oficial do nosso primeiro beijo?",
+    opcoes: ["4", "7", "13"],
+    correta: 1
+  },
+  {
+    pergunta: "Qual dia da semana você prefere para uma pequena surpresa?",
+    opcoes: ["Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira"],
+    tipo: "escolha"
+  }
+];
+
+let atual = 0;
+let pontos = 0;
+let diaEscolhido = "";
+
+function mostrarPergunta() {
+  document.getElementById("pergunta").innerText = perguntas[atual].pergunta;
+  const divOpcoes = document.getElementById("opcoes");
+  divOpcoes.innerHTML = "";
+
+  perguntas[atual].opcoes.forEach((opcao, index) => {
+    const botao = document.createElement("button");
+    botao.innerText = opcao;
+    botao.onclick = () => responder(index);
+    divOpcoes.appendChild(botao);
+  });
+}
+
+function responder(opcao) {
+
+  // Se tiver resposta correta, conta ponto
+  if (perguntas[atual].correta !== undefined) {
+    if (opcao === perguntas[atual].correta) {
+      pontos++;
+    }
+  }
+
+  // Se for pergunta de escolha pessoal
+  if (perguntas[atual].tipo === "escolha") {
+    diaEscolhido = perguntas[atual].opcoes[opcao];
+  }
+
+  atual++;
+
+  if (atual < perguntas.length) {
+    mostrarPergunta();
+  } else {
+    document.body.innerHTML = `
+      <h2>Quiz Finalizado!</h2>
+      <p>Você fez ${pontos} pontos.</p>
+      <p>Seu dia preferido é: <strong>${diaEscolhido}</strong></p>
+    `;
+  }
+}
+
+mostrarPergunta();
+</script>
+
+</body>
+</html>
